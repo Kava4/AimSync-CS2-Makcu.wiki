@@ -1,126 +1,92 @@
 # Installation
 
-## Who this guide is for
+KryptAim runs on **Windows 10/11**. Use either **venv + source** (developers) or **slim `.exe`** (end users).
 
-Most users should install AimSync from an **official release**, not from the public GitHub source tree. The repository is intentionally incomplete: core engine and hardware logic are withheld so the project cannot be copied or rebuilt in full from Git alone.
-
----
-
-## Recommended: official release (Windows)
-
-1. Open [GitHub Releases](https://github.com/Kava4/AimSync/releases/latest).
-2. Download **`AimSync.exe`** (single portable executable).
-3. Run it on **Windows 10/11** (any folder you prefer).
-4. On first launch, the dashboard opens in your browser at `http://<local-ip>:5000`.
-
-There is no `_internal` folder to ship — the app unpacks bundled assets to a temporary directory at runtime.
-
-### Where release builds store data
-
-| Data | Location |
-|------|----------|
-| Settings | `%APPDATA%\AimSync\config.json` |
-| Saved patterns | `%APPDATA%\AimSync\saved_patterns\` |
-| Debug log | `aimsyc_debug.log` next to `AimSync.exe` (when enabled) |
-
-This is the only supported path for players and supporters who want a working application.
+Repository: [Kava4/KryptAim](https://github.com/Kava4/KryptAim)
 
 ---
 
-## Public repository vs full application
+## Requirements
 
-The [public GitHub repository](https://github.com/Kava4/AimSync) is an **open-facing slice** of the project. It is useful for documentation, issues, discussions, and transparency around the UI and cloud integration—but it is **not** a complete, buildable copy of AimSync.
-
-### Included in the public repo (typical)
-
-| Area | Examples |
-|------|----------|
-| Desktop shell | `main.py`, Tkinter lifecycle, thread startup |
-| Web dashboard | `Server/app.py`, templates, static assets |
-| Configuration | `Config/config_manager.py`, defaults |
-| Game data (profiles) | `Recoil/games/*.py` weapon coordinate modules |
-| Pattern Generator | `PatternGenerator/` (standalone tooling) |
-| Documentation | `docs/` wiki |
-| Tests | `tests/` (limited; hardware tests need Makcu) |
-
-### Withheld from the public repo (by design)
-
-These paths are listed in `.gitignore` and are **not published** to prevent redistribution of proprietary logic:
-
-| Path | Role |
-|------|------|
-| `Recoil/recoil.py` | Main recoil execution loop |
-| `Makcu/makcu_manager.py` | Makcu HID connection and hardware movement |
-| `Server/cloud_manager.py` | License validation client and premium cache |
-| `Server/routes/` | HTMX API route handlers (`recoil_routes.py`, etc.) |
-| `build_app.py`, `build_app.bat`, `AimSync.spec` | Release packaging scripts |
-
-Optional local paths (git-ignored if present): `**/*_source.py`, `PatternExtractor/`, `Menu/`.
-
-Also excluded: `config.json`, `venv/`, `dist/`.
-
-### Why files are withheld
-
-AimSync’s value includes tuned recoil engines, hardware integration, and license enforcement. Publishing only the dashboard and docs while keeping the engine private:
-
-- Reduces straight cloning of paid functionality  
-- Keeps one official build channel (signed releases)  
-- Still allows community input via docs, feedback, and pattern discussion  
-
-This is a deliberate **source-available UI + docs** model, not “clone and run everything.”
+| Component | KryptAim PC | Gaming PC |
+|-----------|------------|-----------|
+| Windows 10/11 | Yes | Yes |
+| Python 3.10+ | Yes (source only) | No |
+| NVIDIA GPU + driver | Yes (AI) | Optional |
+| [CUDA 12.6](https://developer.nvidia.com/cuda-12-6-0-download-archive) | Yes (AI) | No |
+| [NDI Runtime](https://ndi.link/NDIRedistV6) | Yes | Yes |
+| Makcu HID device | Yes | Mouse via Makcu |
 
 ---
 
-## What happens if you clone and run from GitHub
+## Install (venv — developers)
 
-A minimal clone plus `pip install -r requirements.txt` and `python main.py` will **not** produce a working app for end users. Python will typically fail with **import errors** because modules such as:
+1. Clone the repo:
 
-- `Recoil.recoil`
-- `Makcu.makcu_manager`
-- `Server.cloud_manager`
-- `Server.routes.recoil_routes`
+```bat
+git clone -b Beta https://github.com/Kava4/KryptAim.git
+cd KryptAim
+```
 
-are missing from the public tree.
+2. First-time setup:
 
-That behavior is expected, not a broken install on your side.
+```bat
+scripts\install_kryptaim_pc.bat
+```
 
----
+3. Every session:
 
-## Requirements (release build)
+```bat
+scripts\run.bat
+```
 
-| Component | Requirement |
-|-----------|-------------|
-| Operating system | Windows 10/11 (primary target) |
-| Browser | Chromium, Firefox, or Edge |
-| Hardware (optional) | Makcu device for **hardware** input mode |
-| Network | Internet for license / trial and cloud patterns (optional) |
+Dev mode (no Makcu):
 
-Python is **not** required when using the packaged `.exe`—only for maintainers with a full internal tree.
+```bat
+scripts\run_dev.bat
+```
 
----
-
-## Verify Makcu (hardware mode)
-
-1. Connect the Makcu device before launching AimSync.
-2. Open **Global Settings** → set **Input method** to **Hardware**.
-3. Watch the hardware status indicator (polls `/api/recoil/hardware-check`).
-
-If no device is found at startup, the app may run in **management-only mode** (dashboard works; hardware movement does not) until you reconnect and restart.
+4. Open `http://<local-ip>:5000` in your browser.
 
 ---
 
-## Building from source
+## Models
 
-**End users:** use [Releases](https://github.com/Kava4/AimSync/releases/latest). There is no supported public “build from GitHub” workflow.
+Download from **AI tab → Community models** (GitHub + Aimmy CS2 catalog), or place files in:
 
-**Maintainers:** packaging uses private scripts (`build_app.py`, PyInstaller spec) that are not in the public repository. Builds are produced internally and published as release artifacts.
+```
+%APPDATA%\KryptAim\models\
+```
 
-For more detail, see [Developer setup](../development/setup.md) → *Public clone limitations*.
+Supported: `.onnx`, `.pt`, `.engine`
 
 ---
 
-## Next steps
+## Slim `.exe` (recommended for end users)
 
-- [Quick start](quick-start.md) — trial, master switch, first profile  
-- [Application overview](../user-guide/overview.md)  
-- [Troubleshooting](../support/troubleshooting.md) — includes “missing module” after a Git clone  
+Download from [Releases](https://github.com/Kava4/KryptAim/releases).
+
+1. Extract `KryptAim.exe` (single file, ~15–120 MB).
+2. Run it — recoil works immediately.
+3. **Global Settings → AI Runtime → Install AI runtime** (10–20 min, one-time).
+4. Restart, then configure NDI + model in the **AI** tab.
+
+Details: [Slim exe distribution](Slim-Exe-Distribution).
+
+### Full `.exe` (offline)
+
+Maintainers: `scripts\build_app_full.bat` — bundles AI stack (~GB), no bootstrap.
+
+---
+
+## Updates
+
+**Global Settings → Updates → Check for updates** (GitHub Releases). In-app install replaces `KryptAim.exe` and restarts.
+
+---
+
+## Related
+
+- [Quick Start](Quick-Start)
+- [Dual-PC CS2](Dual-PC-CS2)
+- [Troubleshooting](Troubleshooting)

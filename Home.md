@@ -1,86 +1,66 @@
-# AimSync Documentation
+# KryptAim Wiki
 
-Welcome to the AimSync knowledge base. This wiki covers installation, daily use, configuration, APIs, development, and operations.
+**KryptAim** is a desktop utility for **Makcu HID** hardware. It provides a local web dashboard for CS2 recoil profiles and an optional **AI aim engine** (dual-PC + NDI).
 
-**AimSync** is a desktop utility for Makcu HID hardware that provides a local web dashboard to configure recoil compensation, visualize patterns, and sync optional cloud features.
+Dashboard URL after launch: `http://<your-LAN-IP>:5000`
 
----
-
-## Documentation map
-
-### Getting started
-
-| Page | Description |
-|------|-------------|
-| [Installation](getting-started/installation.md) | **Releases (recommended)** vs public GitHub clone (incomplete by design) |
-| [Quick start](getting-started/quick-start.md) | Five-minute setup: hardware, trial, first profile |
-
-### User guide
-
-| Page | Description |
-|------|-------------|
-| [Application overview](user-guide/overview.md) | UI layout, tabs, input methods, startup behavior |
-| [Global settings](user-guide/global-settings.md) | Master switch, hotkeys, input method, shutdown |
-| [Safety features](user-guide/safety-features.md) | Randomization and global X/Y scaling |
-| [Simple recoil](user-guide/simple-recoil.md) | Slider-based compensation |
-| [Recoil Lab](user-guide/recoil-lab.md) | Pattern editor, visualizer, save/load, cloud share |
-| [Game Engine](user-guide/game-engine.md) | Per-game weapon profiles and sensitivity |
-| [Licensing and free trial](user-guide/licensing.md) | Donator keys, 2-hour daily trial, premium features |
-
-### Reference
-
-| Page | Description |
-|------|-------------|
-| [Configuration](reference/configuration.md) | `config.json` schema and file locations |
-| [Local API](reference/local-api.md) | Flask endpoints on port 5000 |
-| [Cloud API](reference/cloud-api.md) | Vercel license and pattern services |
-| [Weapons and games](reference/weapons-and-games.md) | Supported titles and profile model |
-
-### Development
-
-| Page | Description |
-|------|-------------|
-| [Developer setup](development/setup.md) | Clone, dependencies, run, test, build |
-| [Architecture](development/architecture.md) | Modules, data flow, threading |
-| [Pattern Generator](development/pattern-generator.md) | Standalone GIF/image analysis tool |
-| [Cloud deployment](development/cloud-deployment.md) | Vercel, Supabase, trial schema |
-
-### Support
-
-| Page | Description |
-|------|-------------|
-| [Troubleshooting](support/troubleshooting.md) | Common errors and fixes |
-| [FAQ](support/faq.md) | Frequently asked questions |
-
-### Project
-
-| Page | Description |
-|------|-------------|
-| [Roadmap](project/roadmap.md) | Planned features and status |
-| [Changelog](project/changelog.md) | Release history |
+Repository: [Kava4/KryptAim](https://github.com/Kava4/KryptAim)
 
 ---
 
-## Quick links
+## Getting started
 
-- [Project README](../readme.md) — feature summary and badges
-- [GitHub repository](https://github.com/Kava4/AimSync)
+| Page | Description |
+|------|-------------|
+| [Installation](Installation) | Venv, slim exe, CUDA, NDI, first run |
+| [Quick Start](Quick-Start) | Five-minute setup checklist |
+| [Slim exe distribution](Slim-Exe-Distribution) | Small exe + embeddable Python AI install |
+| [Dual-PC CS2 test](Dual-PC-CS2) | Gaming PC + KryptAim PC workflow |
+
+---
+
+## User guide
+
+| Page | Description |
+|------|-------------|
+| [Application overview](Application-Overview) | Tabs, input methods, startup |
+| [Global settings](Global-Settings) | Master switch, hotkeys, updates, AI runtime |
+| [Game Engine](Game-Engine) | CS2 weapon spray profiles |
+| [AI Engine](AI-Engine) | Detection, aim, trigger, NDI, CT/T classes |
+
+---
+
+## Reference
+
+| Page | Description |
+|------|-------------|
+| [Configuration](Configuration) | `config.json` schema and paths |
+| [Local API](Local-API) | Flask endpoints on port 5000 |
+| [Cloud API](Cloud-API) | License API, GitHub models, remote flags |
+| [Weapons and games](Weapons-and-Games) | CS2 weapons |
+
+---
+
+## Support & development
+
+| Page | Description |
+|------|-------------|
+| [Troubleshooting](Troubleshooting) | Common errors and fixes |
+| [FAQ](FAQ) | Frequently asked questions |
+| [Developer setup](Developer-Setup) | Clone, test, build exe |
+| [Architecture](Architecture) | Modules and data flow |
+| [Roadmap](Roadmap) | Planned features |
+
+---
+
+## Links
+
+- [GitHub repository](https://github.com/Kava4/KryptAim)
+- [Releases](https://github.com/Kava4/KryptAim/releases)
 - [Ko-fi support](https://ko-fi.com/kava4)
-- [Latest release](https://github.com/Kava4/AimSync/releases/latest)
 
 ---
 
-## Conventions in this wiki
+## Responsible use
 
-- **Local API** — HTTP server started by `main.py` (default `http://<LAN-IP>:5000`).
-- **Cloud API** — Hosted at `https://project-mkgdr.vercel.app` (license validation, community patterns).
-- **Premium / Donator** — Paid or active free-trial access to Game Engine and cloud upload.
-- **HWID** — Hardware identifier derived from the machine MAC address for license binding.
-
----
-
-## Legal and responsible use
-
-AimSync is intended for educational use and hardware testing. Using input automation in online games may violate publisher terms of service. You are responsible for how you use this software.
-
-See [LICENSE](../LICENSE) for license terms.
+KryptAim is intended for educational use and hardware testing. Using input automation in online games may violate publisher terms of service. You are responsible for how you use this software.
