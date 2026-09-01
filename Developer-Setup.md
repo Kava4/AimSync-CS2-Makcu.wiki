@@ -6,17 +6,16 @@ Clone [Kava4/AimSync](https://github.com/Kava4/AimSync) (branch **Beta**).
 
 ## Prerequisites
 
-- Windows 10/11
+- Windows 10/11 (or Linux for Pi deploy scripts)
 - Python 3.10+ (3.12 recommended)
 - Makcu device (hardware tests)
-- NVIDIA GPU (AI tests)
 
 ---
 
 ## Run from source
 
 ```bat
-scripts\install_kryptaim_pc.bat
+scripts\install.bat
 scripts\run_dev.bat
 ```
 
@@ -44,26 +43,25 @@ See [Architecture](Architecture).
 
 ## Build exe (maintainer)
 
-**Lite** (default — ~15–120 MB, AI via AppData bootstrap):
-
 ```bat
 scripts\create_build_venv.bat
 scripts\build_app.bat
 scripts\package_release.bat
 ```
 
-**Full** (offline — ~2–4 GB, AI bundled):
-
-```bat
-scripts\create_build_venv.bat
-scripts\build_app_full.bat
-```
-
 Debug console build: `scripts\build_debug.bat`
 
-Output: `dist\AimSync.exe` (lite) or `dist\AimSync\` (full onedir)
+Output: `dist\AimSync.exe`
 
-Bootstrap: `app/bootstrap/embed_python.py`, `app/bootstrap/runtime.py`
+---
+
+## Pi deploy
+
+```bash
+python scripts/deploy_pi.py --host <pi-ip>
+```
+
+See [Raspberry Pi (Docker)](Raspberry-Pi).
 
 ---
 
@@ -71,11 +69,10 @@ Bootstrap: `app/bootstrap/embed_python.py`, `app/bootstrap/runtime.py`
 
 1. Bump `release/version.json`
 2. Build + `scripts\package_release.bat`
-3. Create GitHub Release on [Kava4/AimSync](https://github.com/Kava4/AimSync/releases) with tag `vX.Y.Z`
-4. Attach `AimSync.exe` or `AimSync.zip`
-5. Push `release/app-config.json` if changing remote flags (e.g. AI premium gate)
+3. Create GitHub Release with tag `vX.Y.Z`
+4. Attach `AimSync.exe` or zip
 
-Wiki auto-syncs from `wiki/` on push (see `.github/workflows/wiki-sync.yml`).
+Wiki auto-syncs from `wiki/` on push (`.github/workflows/wiki-sync.yml`).
 
 ---
 

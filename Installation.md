@@ -1,6 +1,6 @@
 # Installation
 
-AimSync runs on **Windows 10/11**. Use either **venv + source** (developers) or **slim `.exe`** (end users).
+AimSync runs on **Windows 10/11** (full app), or on a **Raspberry Pi 4/5** for **recoil-only** via Docker + Makcu — see [Raspberry Pi (Docker)](Raspberry-Pi).
 
 Repository: [Kava4/AimSync](https://github.com/Kava4/AimSync)
 
@@ -8,18 +8,15 @@ Repository: [Kava4/AimSync](https://github.com/Kava4/AimSync)
 
 ## Requirements
 
-| Component | AimSync PC | Gaming PC |
-|-----------|------------|-----------|
-| Windows 10/11 | Yes | Yes |
+| Component | AimSync PC / Pi | Gaming PC |
+|-----------|-----------------|-----------|
+| Windows 10/11 or Pi 64-bit | Yes | Yes (game) |
 | Python 3.10+ | Yes (source only) | No |
-| NVIDIA GPU + driver | Yes (AI) | Optional |
-| [CUDA 12.6](https://developer.nvidia.com/cuda-12-6-0-download-archive) | Yes (AI) | No |
-| [NDI Runtime](https://ndi.link/NDIRedistV6) | Yes | Yes |
 | Makcu HID device | Yes | Mouse via Makcu |
 
 ---
 
-## Install (venv — developers)
+## Install from source (developers)
 
 1. Clone the repo:
 
@@ -31,7 +28,7 @@ cd AimSync
 2. First-time setup:
 
 ```bat
-scripts\install_kryptaim_pc.bat
+scripts\install.bat
 ```
 
 3. Every session:
@@ -50,32 +47,21 @@ scripts\run_dev.bat
 
 ---
 
-## Models
-
-Download from **AI tab → Community models** (GitHub + Aimmy CS2 catalog), or place files in:
-
-```
-%APPDATA%\AimSync\models\
-```
-
-Supported: `.onnx`, `.pt`, `.engine`
-
----
-
-## Slim `.exe` (recommended for end users)
+## Windows `.exe` (end users)
 
 Download from [Releases](https://github.com/Kava4/AimSync/releases).
 
-1. Extract `AimSync.exe` (single file, ~15–120 MB).
-2. Run it — recoil works immediately.
-3. **Global Settings → AI Runtime → Install AI runtime** (10–20 min, one-time).
-4. Restart, then configure NDI + model in the **AI** tab.
+1. Run `AimSync.exe` (single file, ~50–120 MB).
+2. Open the dashboard from the sidebar LAN address or `http://localhost:5000`.
+3. Connect Makcu and enable recoil in **Global Settings**.
 
-Details: [Slim exe distribution](Slim-Exe-Distribution).
+Build (maintainers):
 
-### Full `.exe` (offline)
-
-Maintainers: `scripts\build_app_full.bat` — bundles AI stack (~GB), no bootstrap.
+```bat
+scripts\create_build_venv.bat
+scripts\build_app.bat
+scripts\package_release.bat
+```
 
 ---
 

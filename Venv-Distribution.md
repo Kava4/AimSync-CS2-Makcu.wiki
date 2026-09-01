@@ -1,63 +1,47 @@
 # Venv distribution
 
-Recommended way to ship AimSync when PyInstaller bundles cause torch/Makcu issues.
+Run AimSync from source with a local Python virtualenv (developers and advanced users).
 
 ---
 
-## Maintainer: create zip
-
-On a machine with the **full source tree** (including protected core files):
+## Setup
 
 ```bat
-scripts\package_aimsync_pc_release.bat
+git clone -b Beta https://github.com/Kava4/AimSync.git
+cd AimSync
+scripts\install.bat
+scripts\run.bat
 ```
 
-Output:
-- Folder: `release\AimSync-PC\`
-- Zip: `release\AimSync-PC.zip`
-
-The zip includes app source + `scripts/` but **not** `kryptaim-venv/`, `dist/`, or `build/`.
-
-Optional: add `release\README-AimSync-PC.txt` — copied as `README.txt` in the package.
-
----
-
-## User workflow
-
-```mermaid
-flowchart LR
-  A[Download zip] --> B[Extract]
-  B --> C[install_kryptaim_pc.bat]
-  C --> D[kryptaim-venv]
-  D --> E[run_aimsync.bat]
-  E --> F[Browser UI]
-```
-
-1. Extract zip anywhere.
-2. Run `scripts\install_kryptaim_pc.bat` once (needs internet for pip).
-3. Run `scripts\run_aimsync.bat` every session.
+`scripts\install.bat` creates `.venv` and installs `requirements.txt` (Flask + makcu).
 
 ---
 
 ## vs frozen `.exe`
 
-| | venv zip | Slim exe (lite) | Full exe |
-|---|----------|-----------------|----------|
-| Download size | Small (~MB) | ~50–120 MB | ~2–4 GB |
-| System Python | Required | **Not required** | Not required |
-| First AI use | `install_kryptaim_pc.bat` | AI tab → Install runtime | Ready |
-| torch/ultralytics | Native pip in venv | pip to `%APPDATA%\AimSync\runtime` | Bundled in exe |
-| Updates | re-run install or `pip -U` | Re-run install or delete `runtime\` | Rebuild exe |
+| | venv | exe |
+|---|------|-----|
+| Download size | Small (source) | ~50–120 MB |
+| System Python | Required | Not required |
+| Dependencies | `pip install -r requirements.txt` | Bundled |
+| Updates | `git pull` + reinstall | In-app or new release |
 
-See [Slim exe distribution](Slim-Exe-Distribution) for the embeddable-Python bootstrap flow.
+For end users, the **exe** from [Releases](https://github.com/Kava4/AimSync/releases) is recommended.
 
 ---
 
 ## Dual-PC summary
 
-| Machine | Deliverable | Run |
-|---------|-------------|-----|
-| AimSync PC | `AimSync-PC.zip` | `install` → `run_aimsync` |
-| Gaming PC | NDI only | Game + NDI out |
+| Machine | Role |
+|---------|------|
+| AimSync PC or Pi | `scripts\run.bat` or Docker |
+| Gaming PC | CS2 + mouse via Makcu |
 
 Config: `%APPDATA%\AimSync\config.json`
+
+---
+
+## Related
+
+- [Installation](Installation)
+- [Developer setup](Developer-Setup)

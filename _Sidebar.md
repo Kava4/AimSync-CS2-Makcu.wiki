@@ -5,19 +5,17 @@
 **Getting started**
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
-- [Slim exe distribution](Slim-Exe-Distribution)
 - [Dual-PC CS2](Dual-PC-CS2)
+- [Raspberry Pi (Docker)](Raspberry-Pi)
 
 **User guide**
 - [Overview](Application-Overview)
 - [Global settings](Global-Settings)
 - [Game Engine](Game-Engine)
-- [AI Engine](AI-Engine)
 
 **Reference**
 - [Configuration](Configuration)
 - [Local API](Local-API)
-- [Cloud API](Cloud-API)
 - [Weapons & games](Weapons-and-Games)
 
 **Support**

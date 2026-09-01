@@ -1,6 +1,6 @@
 # AimSync Wiki
 
-**AimSync** is a desktop utility for **Makcu HID** hardware. It provides a local web dashboard for CS2 recoil profiles and an optional **AI aim engine** (dual-PC + NDI).
+**AimSync** is a desktop utility for **Makcu HID** hardware. It provides a local web dashboard for CS2 recoil profiles.
 
 Dashboard URL after launch: `http://<your-LAN-IP>:5000`
 
@@ -12,10 +12,10 @@ Repository: [Kava4/AimSync](https://github.com/Kava4/AimSync)
 
 | Page | Description |
 |------|-------------|
-| [Installation](Installation) | Venv, slim exe, CUDA, NDI, first run |
+| [Installation](Installation) | Venv, exe, first run |
 | [Quick Start](Quick-Start) | Five-minute setup checklist |
-| [Slim exe distribution](Slim-Exe-Distribution) | Small exe + embeddable Python AI install |
-| [Dual-PC CS2 test](Dual-PC-CS2) | Gaming PC + AimSync PC workflow |
+| [Dual-PC CS2](Dual-PC-CS2) | Gaming PC + AimSync PC workflow |
+| [Raspberry Pi (Docker)](Raspberry-Pi) | Recoil-only on Pi + Makcu |
 
 ---
 
@@ -24,9 +24,8 @@ Repository: [Kava4/AimSync](https://github.com/Kava4/AimSync)
 | Page | Description |
 |------|-------------|
 | [Application overview](Application-Overview) | Tabs, input methods, startup |
-| [Global settings](Global-Settings) | Master switch, hotkeys, updates, AI runtime |
+| [Global settings](Global-Settings) | Master switch, hotkeys, updates |
 | [Game Engine](Game-Engine) | CS2 weapon spray profiles |
-| [AI Engine](AI-Engine) | Detection, aim, trigger, NDI, CT/T classes |
 
 ---
 
@@ -36,7 +35,6 @@ Repository: [Kava4/AimSync](https://github.com/Kava4/AimSync)
 |------|-------------|
 | [Configuration](Configuration) | `config.json` schema and paths |
 | [Local API](Local-API) | Flask endpoints on port 5000 |
-| [Cloud API](Cloud-API) | License API, GitHub models, remote flags |
 | [Weapons and games](Weapons-and-Games) | CS2 weapons |
 
 ---

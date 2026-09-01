@@ -1,69 +1,50 @@
-# Dual-PC CS2 test
+# Dual-PC CS2
 
-Two PCs:
-- **Gaming PC** — CS2 + NDI video out
-- **AimSync PC** — AimSync + Makcu + NVIDIA GPU + AI
+Two machines:
 
-No separate helper app on the gaming PC.
+- **Gaming PC** — runs CS2
+- **AimSync PC** (or **Raspberry Pi**) — runs AimSync + Makcu
+
+No helper app on the gaming PC. Mouse movement goes through Makcu HID.
 
 ---
 
 ## AimSync PC — one-time
 
 ```bat
-scripts\install_kryptaim_pc.bat
+scripts\install.bat
 ```
 
-Install [NDI Runtime](https://ndi.link/NDIRedistV6) and [CUDA 12.6](https://developer.nvidia.com/cuda-12-6-0-download-archive).
-
-Put model in `%APPDATA%\AimSync\bin\models\` (e.g. `cs2_640.onnx`).
-
-Verify:
-
-```bat
-kryptaim-venv\Scripts\python.exe scripts\verify_build_ai_stack.py
-kryptaim-venv\Scripts\python.exe scripts\diagnose_ndi.py
-```
+Or download `AimSync.exe` from [Releases](https://github.com/Kava4/AimSync/releases).
 
 ---
 
 ## Every session
 
 ```bat
-scripts\run_aimsync.bat
+scripts\run.bat
 ```
 
 ### Web UI checklist
 
-1. **Recoil** → Input method: **Hardware (Makcu)**.
-2. **AI** tab:
-   - Model: `cs2_640.onnx`
-   - Capture: **NDI** → refresh sources → pick gaming stream
-   - Main PC resolution: e.g. **1920×1080**
-   - **Start AI engine**
-3. Makcu: **Connected**.
-
-Aim/trigger keys (e.g. **RMB**) are read from the gaming mouse via Makcu on the AimSync PC — same path as recoil.
-
-Optional: **Always-on aim** / **Trigger always on** in the AI panel.
+1. **Dashboard** → Input method: **Hardware (Makcu)**.
+2. Enable master recoil switch + set hotkey (default **M4**).
+3. **Game Engine** → pick weapon + match CS2 sensitivity.
+4. Sidebar → Makcu **Connected**.
 
 ---
 
 ## Gaming PC
 
-1. Install NDI Runtime.
-2. Enable NDI output:
-   - OBS → Tools → NDI Output, or
-   - NDI Screen Capture
-3. Run CS2 fullscreen/windowed as usual.
+1. Run CS2 as usual (fullscreen or windowed).
+2. Mouse plugs into Makcu; Makcu USB goes to AimSync PC.
 
 ---
 
 ## Test procedure
 
-1. **Recoil** — fire in CS2; crosshair compensation moves via Makcu.
-2. **AI** — enable engine; check detections / OpenCV debug window if enabled.
-3. **Logs** — `%APPDATA%\AimSync\aimsyc_debug.log`
+1. Hold recoil hotkey and fire — spray compensation moves via Makcu.
+2. Logs: `%APPDATA%\AimSync\aimsync.log`
 
 ---
 
@@ -71,9 +52,8 @@ Optional: **Always-on aim** / **Trigger always on** in the AI panel.
 
 | Issue | Fix |
 |-------|-----|
-| No NDI sources | NDI Runtime on both PCs; refresh sources in AI tab |
-| cyndilib missing | Re-run `install_kryptaim_pc.bat` |
-| CPU inference | `repair_ai_deps.bat` + NVIDIA driver |
-| Makcu in use | Close other tools; only AimSync may hold the device |
+| Makcu disconnected | USB cable, close other Makcu tools |
+| No movement | Master switch on, hotkey held, input = **Hardware** |
+| Wrong scale | Match sensitivity in Game Engine |
 
-See [Troubleshooting](Troubleshooting) and [AI Engine](AI-Engine).
+See [Troubleshooting](Troubleshooting).

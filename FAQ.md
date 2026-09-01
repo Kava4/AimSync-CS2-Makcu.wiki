@@ -6,41 +6,31 @@
 
 [GitHub Releases — Kava4/AimSync](https://github.com/Kava4/AimSync/releases)
 
-Use the slim `AimSync.exe` unless you need the full offline bundle.
+Use `AimSync.exe` on Windows, or Docker on Raspberry Pi — see [Raspberry Pi](Raspberry-Pi).
 
 ---
 
-## Is AI free?
+## What does AimSync do?
 
-**Yes, by default.** AI is unlocked for everyone. Supporter licensing can be enabled remotely via `release/app-config.json` without a new exe build.
+CS2 recoil compensation through **Makcu** hardware, controlled from a local web dashboard.
 
 ---
 
 ## Why is the repo different from the old Beta tree?
 
-The codebase was rebuilt (2026): `app/`, `web/`, slim exe bootstrap. Legacy `Server/`, `Config/`, `AI/` folders were removed from the public repo.
-
----
-
-## Where are models stored?
-
-```
-%APPDATA%\AimSync\models\
-```
-
-Use **Community models** in the AI tab or upload manually.
+The codebase was rebuilt (2026): `app/`, `web/`, slim exe. Legacy GUI, Vision AI, and NDI were removed.
 
 ---
 
 ## How do I update?
 
-**Global Settings → Updates → Check for updates**. Requires a published [GitHub Release](https://github.com/Kava4/AimSync/releases) with `AimSync.exe` or `AimSync.zip`.
+**Global Settings → Updates → Check for updates** (Windows exe). Requires a published [GitHub Release](https://github.com/Kava4/AimSync/releases).
 
 ---
 
-## Dev license key?
+## Can I run without a second Windows PC?
 
-Run `scripts\run_dev.bat` and use `DEV-KRYPTAIM` in Global Settings (dev builds only).
+Yes — use a **Raspberry Pi** with Makcu plugged in. See [Raspberry Pi (Docker)](Raspberry-Pi).
 
 ---
 

@@ -1,6 +1,6 @@
 # Global settings
 
-Controls that apply across recoil and shared app options.
+Controls that apply across the recoil engine.
 
 ---
 
@@ -11,6 +11,12 @@ Controls that apply across recoil and shared app options.
 
 ---
 
+## Require RMB
+
+Recoil only while right mouse is held.
+
+---
+
 ## Input method
 
 - **Hardware (Makcu)** — production / dual-PC.
@@ -18,27 +24,13 @@ Controls that apply across recoil and shared app options.
 
 ---
 
-## Randomisation
+## Randomisation (Windows)
 
 Optional X/Y jitter and control sliders for spray variation.
 
 ---
 
-## AI Runtime (slim exe)
-
-One-time install of embeddable Python + AI stack to:
-
-```
-%APPDATA%\AimSync\runtime\
-```
-
-Checklist shows: embed Python · virtualenv · AI packages.
-
-Required before the AI engine can run (lite build only).
-
----
-
-## Updates
+## Updates (Windows)
 
 - **Check for updates** — compares with [GitHub Releases](https://github.com/Kava4/AimSync/releases).
 - **Install update** — downloads new `AimSync.exe` and restarts (built exe only).
@@ -47,17 +39,7 @@ Version source: `release/version.json` in the repo.
 
 ---
 
-## License & AI access
-
-**Default:** AI is free — badge shows **Free · AI unlocked**.
-
-When `release/app-config.json` sets `ai_premium_only: true`, this section shows supporter key validation (Ko-fi).
-
-Dev key: `DEV-KRYPTAIM` with `scripts\run_dev.bat`.
-
----
-
-## Shutdown
+## Shutdown (Windows)
 
 **Shutdown PC on Stop** — Windows shutdown when closing AimSync.
 
@@ -66,5 +48,4 @@ Dev key: `DEV-KRYPTAIM` with `scripts\run_dev.bat`.
 ## Related
 
 - [Configuration](Configuration)
-- [Slim exe distribution](Slim-Exe-Distribution)
-- [Cloud API](Cloud-API) — remote flags
+- [Troubleshooting](Troubleshooting)

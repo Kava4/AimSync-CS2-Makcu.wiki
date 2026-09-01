@@ -30,7 +30,7 @@ Advanced pattern editor with real-time visualizer.
 - **Share** uploads pattern JSON to the hosted API.
 - **Refresh Community** loads shared patterns (may be empty until users upload).
 
-See [Cloud API](Cloud-API).
+See [Local API](Local-API) — cloud pattern endpoints.
 
 ---
 

@@ -1,6 +1,6 @@
 # Architecture
 
-High-level module map for the **rebuild** tree (2026).
+High-level module map (2026 rebuild — recoil + Makcu + web UI).
 
 ---
 
@@ -10,8 +10,7 @@ High-level module map for the **rebuild** tree (2026).
 main.py
   └── app/web/runner.py
         ├── Flask (web/app.py)       → browser UI + REST API
-        ├── Recoil worker thread     → CS2 spray via Makcu
-        └── AI worker thread         → NDI + YOLO + aim/trigger (when runtime ready)
+        └── Recoil worker thread     → CS2 spray via Makcu
 ```
 
 Single-instance mutex: `AimSync_Rebuild_v1`
@@ -26,23 +25,24 @@ AimSync/
 ├── app/
 │   ├── core/          # config, cloud, licensing, updates, feature flags
 │   ├── makcu/         # HID manager
-│   ├── recoil/        # CS2 recoil engine + weapon data
-│   ├── ai/            # capture, inference, engine, model catalog
-│   ├── bootstrap/     # slim-exe AI runtime install (embed Python + venv)
+│   ├── recoil/        # CS2 recoil engine + weapon data (sealed)
+│   ├── runtime/       # recoil_worker
 │   └── web/           # runner (Flask + workers)
 ├── web/
 │   ├── app.py         # Flask routes
-│   ├── routes/        # recoil, ai, bootstrap, updates, access
-│   ├── templates/     # index.html, _ai_panel.html
+│   ├── routes/        # recoil, updates, support, projects
+│   ├── templates/     # index.html, hub sidebar
 │   └── static/        # CSS, logos, hotkey JS
-├── scripts/           # run, build, install
+├── scripts/
+│   ├── windows/       # run, install, build (Win)
+│   └── pi/            # deploy, Homepage helpers
 ├── tests/
-├── wiki/              # synced to GitHub Wiki on push
-├── website/           # React marketing site (GitHub Pages)
-└── release/           # version.json, app-config.json (remote flags)
+├── wiki/
+├── Dockerfile         # Pi image
+└── release/           # version.json, app-config.json
 ```
 
-Legacy monolith is **not** in the repo (local `.backup-legacy/` only).
+Two deployments: **Windows** (`requirements.txt`, exe) and **Pi** (`requirements-pi.txt`, Docker).
 
 ---
 
@@ -52,42 +52,25 @@ Legacy monolith is **not** in the repo (local `.backup-legacy/` only).
 config.json → app/recoil/engine.py → Makcu move(dx, dy)
 ```
 
-CS2 weapon profiles in `app/recoil/` + `%APPDATA%\AimSync\config.json`.
-
----
-
-## AI path
-
-```
-NDI frame → YOLO (Ultralytics) → CT/T class filter → aim/trigger → Makcu
-```
-
-Key modules:
-- `app/ai/capture*.py` — NDI capture
-- `app/ai/inference.py` — Ultralytics / ONNX
-- `app/ai/targets.py` — class filter + aim point
-- `app/ai/engine.py` — main loop
-- `app/ai/model_sources.py` — GitHub + Aimmy model catalog
-
-Slim exe: AI packages live in `%APPDATA%\AimSync\runtime\` after bootstrap.
+CS2 weapon profiles in sealed `app/recoil/` + `%APPDATA%\AimSync\config.json`.
 
 ---
 
 ## Config
 
-`app/core/config.py` — `DEFAULTS` merged into `%APPDATA%\AimSync\config.json`.
+`app/core/config.py` — `DEFAULTS` merged into user `config.json`.
 
 ---
 
 ## UI
 
 - **Tailwind CSS** + **HTMX** + vanilla JS
-- Tabs: Global Settings · Game Engine (CS2) · AimSync AI
+- Tabs: Dashboard · Game Engine (CS2)
 - Templates: `web/templates/`
 
 ---
 
-## Remote flags & updates
+## Remote config & updates
 
-- `release/app-config.json` on GitHub — e.g. `ai_premium_only` (default `false`)
+- `release/app-config.json` on GitHub — optional remote flags
 - GitHub Releases — in-app update check (`app/core/updates.py`)

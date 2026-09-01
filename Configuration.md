@@ -6,9 +6,13 @@ Settings persist in `config.json`.
 
 ## File location
 
+**Windows:**
+
 ```
 %APPDATA%\AimSync\config.json
 ```
+
+**Pi Docker:** volume `aimsync-data` → `/data/config.json`
 
 Defaults defined in `app/core/config.py` (`DEFAULTS`).
 
@@ -26,33 +30,8 @@ Defaults defined in `app/core/config.py` (`DEFAULTS`).
 | `recoil_randomisation` | `false` | Jitter |
 | `recoil_x_control` / `recoil_y_control` | `100` | Scale % |
 | `recoil_cs2_settings` | object | Active weapon + sensitivity |
-
----
-
-## AI keys
-
-| Key | Default | Description |
-|-----|---------|-------------|
-| `ai_enabled` | `false` | Engine on/off |
-| `ai_model_path` | `""` | Model file path |
-| `ai_my_team` | `""` | `ct` / `t` for enemy filter |
-| `ai_player_class` | `""` | Target body class |
-| `ai_head_class` | `""` | Head class (optional) |
-| `ai_capture_mode` | `ndi` | Capture backend |
-| `ai_ndi_source` | `""` | NDI name |
-| `ai_detection_conf` | `0.25` | Threshold |
-| `ai_aim_enabled` | `false` | Aim assist |
-| `ai_trigger_enabled` | `false` | Auto trigger |
-| `ai_assist_mode` | `trigger` | `trigger` / `aim` / `both` |
-
----
-
-## License keys (when premium AI enabled)
-
-| Key | Description |
-|-----|-------------|
-| `license_key` | Supporter key from Ko-fi cloud |
-| `is_premium` | Cached validation flag |
+| `shutdown_on_app_stop` | `false` | Shut down Windows on exit |
+| `cloud_username` | `Anonymous` | Display name for cloud pattern share |
 
 ---
 
@@ -60,13 +39,12 @@ Defaults defined in `app/core/config.py` (`DEFAULTS`).
 
 | Data | Path |
 |------|------|
-| Models | `%APPDATA%\AimSync\models\` |
-| AI runtime | `%APPDATA%\AimSync\runtime\` |
 | Updates | `%APPDATA%\AimSync\updates\` |
+| Log | `%APPDATA%\AimSync\aimsync.log` |
 
 ---
 
 ## Related
 
-- [AI Engine](AI-Engine)
 - [Global settings](Global-Settings)
+- [Game Engine](Game-Engine)
